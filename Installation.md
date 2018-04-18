@@ -16,7 +16,7 @@ This type of release works on any operating system supported by the [.NET Core R
 
 This release is relatively small as it only contains code used by the application.
 
-Example release name: `WardrobeItemFetcher-v1.0.0.zip`
+Example: `WardrobeItemFetcher-v1.0.0.zip`
 
 ## Self-contained
 
