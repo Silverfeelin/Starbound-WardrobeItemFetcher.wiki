@@ -3,6 +3,7 @@
 * Download the release of your choosing from the [Releases](https://github.com/Silverfeelin/Starbound-WardrobeItemFetcher/releases) page.
   * Need help choosing a download? See [Choosing a Release](#choosing-a-release).
 * Unpack the downloaded archive to any desired location.
+  * When updating, it is recommended (but not necessary) to first remove previous files.
 
 # Choosing a Release
 
