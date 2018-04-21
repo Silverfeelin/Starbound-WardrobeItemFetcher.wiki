@@ -6,6 +6,10 @@ When running the application the directory and all subdirectories will be scanne
 
 # Setting up a script
 
+* [Windows](#windows)
+* [macOS](#macos--linux)
+* [Linux](#macos--linux)
+
 ## Framework-dependent
 
 If you installed the .NET Core Runtime and downloaded the framework-dependent release, you might know that you run apps with the `dotnet` terminal command.
