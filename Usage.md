@@ -1,66 +1,52 @@
-# Preparing assets
+# Usage
 
-If you have a packed mod, you'll need to unpack it first. Don't know how? Please refer to [the tutorial on the PlayStarbound forums](https://community.playstarbound.com/threads/how-to-successfully-pack-and-unpack-pak-files.66649/).
+This page will explain how to use the Wardrobe Item Fetcher to create a file containing items for the Wardrobe to use.
 
-When running the application the directory and all subdirectories will be scanned for clothes (files with the extensions `.head`, `.chest`, `.legs` and `.back`).
+After following the instructions on this page you'll have a click-and-run script set up that will update your file, making it easy and quick to update the file for the Wardrobe mod whenever items are added or changed in your mod.
 
-# Setting up a script
+#### Disclaimer
 
-* [Windows](#windows)
-* [macOS](#macos--linux)
-* [Linux](#macos--linux)
+If you're using this tool for assets that are not yours (and plan to distribute the output as a mod), please make sure that the developer is okay with this. Some details of the clothes will be redistributed in your mod, which may not be something the mod developer wants.  
 
-## Framework-dependent
+Specifically, the patch holds details such as the item name, asset path and color options for each clothing piece found. Nothing too important, but it's still best to make sure.
 
-If you installed the .NET Core Runtime and downloaded the framework-dependent release, you might know that you run apps with the `dotnet` terminal command.
 
-Follow the instructions for your operating system, but replace `"WardrobeItemFetcher.exe"` (Windows) or `./WardrobeItemFetcher` (macOS/Linux) with `dotnet WardrobeItemFetcher.dll`.
 
-## Windows 
+## Quick Navigation
 
-* In the application folder, create a new batch file (`something.bat`) with the following code:
+* [Patching the Wardrobe](#patching-the-wardrobe)
+* [Preparing assets](#preparing-assets)
+* [Setting up a script](#setting-up-a-script)
+
+# Patching the Wardrobe
+
+###### *One-time procedure*
+
+This step is unrelated to the Wardrobe Item Fetcher, but is necessary to make the Wardrobe recognize your item file.
+
+* Create a file `wardrobe.config.patch` in `yourMod/wardrobe/` with the following code:
+
+```json
+[
+  {
+    "op": "add",
+    "path": "/mod/-",
+    "value": "yourFile.json"
+  }
+]
 ```
-"WardrobeItemFetcher.exe" -i "C:\Path\To\Assets" -o "C:\Path\To\wearables.json.patch" -p --overwrite
-```
-* Replace `C:\Path\To\Assets` with your mod folder. This folder will be checked for clothing assets.
-* Replace `C:\Path\To\wearables.json.patch` with the location to save the Wardrobe patch file to.
-  * This can be any location. You can move the file into the correct location later.
-  * For easier updating, it is recommended to choose `C:\Path\To\YourMod\wardrobe\wearables.json.patch`.
 
-You can now create the patch file by running the batch script.
+* Replace `yourFile.json` with a file name relevant to your mod. For example, `avali.json` would be a good name for the Avali (Triage) mod.
+  * Remember this file name as you'll need it later!
 
-## macOS / Linux
+You've now set up the Wardrobe patch, but things might still go wrong!  
+To ensure this patch is properly applied, the Wardrobe will need to be loaded prior to your mod.
 
-* In the application folder, create a new shell script (`something.sh`) with the following code:
-```
-./WardrobeItemFetcher -i "/Path/To/Assets" -o "/Path/To/wearables.json.patch" -p --overwrite
-```
-* Replace `/Path/To/Assets` with your mod folder. This folder will be checked for clothing assets.
-* Replace `/Path/To/wearables.json.patch` with the location to save the Wardrobe patch file to.
-  * This can be any location. You can move the file into the correct location later.
-  * For easier updating, it is recommended to choose `/Path/To/YourMod/wardrobe/wearables.json.patch`.
-* Make the script executable with the following terminal command: `chmod +x something.sh`.
+* Open your `_metadata` or `.metadata` file.
+* Add `Wardrobe` to the `includes` array.
+  * If your metadata file does not contain an includes array, make one.
 
-You can now create the patch file by running the shell script (`./something.sh` in terminal).
-
-# Applying the Patch
-
-The generated `wearables.json.patch` file must be placed in the correct location for the Wardrobe mod to recognize it.
-
-* In your mod folder, create a new folder `wardrobe`.
-* Place the `wearables.json.patch` file in this folder.
-  * If your patch file does not match this name, please change it.
-
-## Separate mod
-
-If you're not the developer of the mod, there might not be a need to worry! You could create a new mod that adds the clothes.
-
-> Please make sure that the developer is okay with this before distributing your mod. Some details of the clothes will be redistributed in your mod, which may not be something the mod developer wants.  
-> Specifically, the patch holds details such as the item name, asset path and color options for each clothing piece found. Nothing too important, but it's still best to make sure.
-
-* Create a new mod folder.
-* Create a text file `_metadata` with the following code:
-```
+```json
 {
   "author" : "YourName",
   "name" : "Wardrobe-SomeMod",
@@ -70,6 +56,64 @@ If you're not the developer of the mod, there might not be a need to worry! You 
   "version" : "1.0.0"
 }
 ```
-* Change the `author`, `name`, `friendlyName` and `description` as desired.
 
-You now have a working mod without any assets. Follow the instructions under [Applying the Patch](#applying-the-patch) to add the patch to your mod.
+# Preparing assets
+
+If you have a packed mod, you'll need to unpack it first.  
+Don't know how? Please refer to the [tutorial on the PlayStarbound forums](https://community.playstarbound.com/threads/how-to-successfully-pack-and-unpack-pak-files.66649/).
+
+# Setting up a script
+
+###### *One-time procedure*
+
+Setting up a script is different for every release type.  
+If you don't know what this means, you probably haven't read the [[Installation]] page yet.
+
+Follow the steps for your type of the Wardrobe Item Fetcher.
+
+* [Framework-dependent](#framework-dependent)
+* [Self-contained](#self-contained)
+  * [Windows](#windows)
+  * [macOS](#macos--linux)
+  * [Linux](#macos--linux)
+
+## Framework-dependent
+
+If you installed the .NET Core Runtime and downloaded the framework-dependent release, you might know that you run apps with the `dotnet` terminal command.
+
+Follow the instructions for your operating system, but replace `"WardrobeItemFetcher.exe"` (Windows) or `./WardrobeItemFetcher` (macOS/Linux) with `dotnet WardrobeItemFetcher.dll`.
+
+## Self-contained
+
+### Windows
+
+* In the application folder, create a new batch file (`something.bat`) with the following code:
+
+```bash
+"WardrobeItemFetcher.exe" -i "C:\Path\To\Assets" -o "C:\Path\To\YourMod\wardrobe\yourFile.json" --overwrite
+```
+
+* Replace `C:\Path\To\Assets` with your mod folder. This folder will be checked for clothing assets.
+* Replace `C:\Path\To\YourMod\wardrobe\yourFile.json` with the location to save the Wardrobe file to.
+  * Remember `yourFile.json` from [Patching the Wardrobe](#patching-the-wardrobe)? Use the same file name here!
+
+You can now create the wardrobe file by running the batch script.
+
+When changes are made to the target directory, simply run the script again to update your wardrobe file.
+
+### macOS / Linux
+
+* In the application folder, create a new shell script (`something.sh`) with the following code:
+
+```bash
+./WardrobeItemFetcher -i "/Path/To/Assets" -o "/Path/To/YourMod/wardrobe/yourFile.json" --overwrite
+```
+
+* Replace `/Path/To/Assets` with your mod folder. This folder will be checked for clothing assets.
+* Replace `/Path/To/YourMod/wardrobe/yourFile.json` with the location to save the Wardrobe file to.
+  * Remember `yourFile.json` from [Patching the Wardrobe](#patching-the-wardrobe)? Use the same file name here!
+* Make the script executable with the following terminal command: `chmod +x something.sh`.
+
+You can now create the wardrobe file by running the shell script (`./something.sh` in terminal).
+
+When changes are made to the target directory, simply run the script again to update your wardrobe file.
