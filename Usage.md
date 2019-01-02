@@ -57,31 +57,24 @@ To ensure this patch is properly applied, the Wardrobe will need to be loaded pr
 
 ### Windows
 
-* In the application folder, create a new batch file (`myWardrobeMod.bat`) with the following code:
+* In the application folder, create a new batch or shell file (`myWardrobeMod.bat` or `myWardrobeMod.sh`).
 
+**Windows**
 ```bash
 dotnet WardrobeItemFetcher.dll -i "C:\Path\To\Assets" -o "C:\Path\To\YourMod\wardrobe\yourFile.json" --overwrite
 ```
 
-* Replace `C:\Path\To\Assets` with your mod folder.
-  * You can also target `pak` files, such as `C:\Path\To\Assets.pak`.
-* Replace `C:\Path\To\YourMod\wardrobe\yourFile.json` with the location to save the Wardrobe item file to.
-  * Remember `yourFile.json` from [Patching the Wardrobe](#patching-the-wardrobe)? Use the same file name here!
-
-### macOS / Linux
-
-* In the application folder, create a new shell script (`myWardrobeMod.sh`) with the following code:
-
+**macOS / Linux**
 ```bash
 dotnet WardrobeItemFetcher.dll -i "/Path/To/Assets" -o "/Path/To/YourMod/wardrobe/yourFile.json" --overwrite
 ```
 
-* Replace `/Path/To/Assets` with your mod folder. 
-  * You can also target `pak` files, such as `C:\Path\To\Assets.pak`.
-* Replace `/Path/To/YourMod/wardrobe/yourFile.json` with the location to save the Wardrobe file to.
-  * Remember `yourFile.json` from [Patching the Wardrobe](#patching-the-wardrobe)? Use the same file name here!
-* Make the script executable with the following terminal command: `chmod +x myWardrobeMod.sh`.
-
+* Set the asset path (`-i`) to your mod folder. Don't end the path with a slash!
+  * You can also target `pak` files.
+* Set the output path (`-o`) to the location you wish to save the Wardrobe item file to.
+  * Remember `yourFile.json` from [Patching the Wardrobe](#patching-the-wardrobe)? Use the same file name and path here!
+* For macOS / Linux, you might need to make the shell script executable.
+  *  `chmod +x myWardrobeMod.sh`.
 # Creating and Updating the file
 
 You can simply run the script to create or update the Wardrobe file. This assumes the path to the mod assets doesn't change and that the directories leading up to the output file exist.
