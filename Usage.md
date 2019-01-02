@@ -69,7 +69,7 @@ dotnet WardrobeItemFetcher.dll -i "C:\Path\To\Assets" -o "C:\Path\To\YourMod\war
 dotnet WardrobeItemFetcher.dll -i "/Path/To/Assets" -o "/Path/To/YourMod/wardrobe/yourFile.json" --overwrite
 ```
 
-* Set the asset path (`-i`) to your mod folder. Don't end the path with a slash!
+* Set the asset path (`-i`) to your mod folder containing the clothing assets. Don't end the path with a slash!
   * You can also target `pak` files.
 * Set the output path (`-o`) to the location you wish to save the Wardrobe item file to.
   * Remember `yourFile.json` from [Patching the Wardrobe](#patching-the-wardrobe)? Use the same file name and path here!
