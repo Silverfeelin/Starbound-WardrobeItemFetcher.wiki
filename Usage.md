@@ -73,8 +73,10 @@ dotnet WardrobeItemFetcher.dll -i "/Path/To/Assets" -o "/Path/To/YourMod/wardrob
   * You can also target `pak` files.
 * Set the output path (`-o`) to the location you wish to save the Wardrobe item file to.
   * Remember `yourFile.json` from [Patching the Wardrobe](#patching-the-wardrobe)? Use the same file name and path here!
+* *Optional:* Additional item parameters can be added with `--parameters "parameterName,otherParameter"`.
 * For macOS / Linux, you might need to make the shell script executable.
   *  `chmod +x myWardrobeMod.sh`.
+
 # Creating and Updating the file
 
 You can simply run the script to create or update the Wardrobe file. This assumes the path to the mod assets doesn't change and that the directories leading up to the output file exist.
