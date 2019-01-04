@@ -13,6 +13,7 @@ There's no way to dynamically fetch all items in Starbound (as of right now v1.3
 This tool was developed to make it easy to create these files, either for the game assets or for mod assets.  
 After setting up the tool, a double click is all that's necessary to update the wardrobe file.
 
+---
 
 In the below image we see how the item fetcher scans a mod folder to create an item file the Wardrobe can use. A patch adds this item file to the Wardrobe.
 
