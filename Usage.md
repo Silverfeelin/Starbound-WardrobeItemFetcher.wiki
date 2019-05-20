@@ -57,10 +57,7 @@ To ensure this patch is properly applied, the Wardrobe will need to be loaded pr
 
 ###### *One-time procedure*
 
-
-### Windows
-
-* In the application folder, create a new batch or shell file (`myWardrobeMod.bat` or `myWardrobeMod.sh`).
+* In the `ItemFetcher` application folder, create a new batch or shell file (`myWardrobeMod.bat` or `myWardrobeMod.sh`).
 
 **Windows**
 ```bash
