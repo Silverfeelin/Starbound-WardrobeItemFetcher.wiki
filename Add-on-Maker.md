@@ -39,3 +39,7 @@ dotnet WardrobeAddonMaker.dll --identifier Orcana --input C:\Data\Orcana.pak
 ```
 
 The result is a click-and-run script that will update the add-on. All that's left is to update the version number in the metadata and upload the update!
+
+## Demo
+
+![](https://i.imgur.com/0NwAmVV.gif)
