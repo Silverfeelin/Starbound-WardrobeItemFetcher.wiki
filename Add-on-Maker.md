@@ -10,7 +10,7 @@ The add-on maker offers a quick and easy way to create and update Wardrobe Add-o
 * Enter the mod version, such as `5.6.3131` or `B.6.3c`.
 * Enter the full path to the mod assets, such as `C:\Data\FrackinUniverse` or `C:\Data\Orcana.pak`.
 
-> When updating the add-on, you will be prompted to enter the asset path after entering your identifier. The other steps will be skipped. Changes to the metadata file will have to be made manually.
+> When updating the add-on, you will only be prompted to enter the asset path after entering your identifier. The other steps will be skipped as the metadata file has already been generated. Changes to the metadata file will have to be made manually.
 
 **Result**
 
