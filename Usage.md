@@ -1,4 +1,4 @@
-<h2>This page holds information regarding the use of the Wardrobe Item Fetcher.<br/>
+<h2>This page holds information regarding the use of the Wardrobe Item Fetcher.
 For a more streamlined experience, please refer to the [[Add on Maker]] page.</h2>
 
 > If you're using this tool for assets that are not yours (and plan to distribute it as a mod), please make sure that the developer is okay with this. Some details of the clothes will be redistributed in your mod, which may not be something the mod developer wants.  
