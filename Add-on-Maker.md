@@ -3,7 +3,8 @@ The add-on maker offers a quick and easy way to create and update Wardrobe Add-o
 ## Usage
 
 * In the `AddonMaker` application folder, run `run.bat`.
-  * For macOS and Linux users: open a terminal, navigate to the folder and call `dotnet WardrobeAddonMaker.dll`.
+  * For macOS and Linux users: open a terminal, navigate to the folder and call:  
+`dotnet WardrobeAddonMaker.dll`.
 * Enter an identifier for your add-on, such as `FrackinUniverse` or `Orcana`.
   * Make sure this value is unique and recognizable!
 * Enter a (visual) mod name, such as `Frackin' Universe` or `Orcana`.
