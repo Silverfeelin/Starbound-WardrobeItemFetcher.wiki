@@ -7,4 +7,3 @@ Make sure you download version 2.0 or above.
 
 * Download the release from the [Releases](https://github.com/Silverfeelin/Starbound-WardrobeItemFetcher/releases) page.
 * Unpack the downloaded archive to any desired location. When updating you'll want to overwrite the existing files.
-
