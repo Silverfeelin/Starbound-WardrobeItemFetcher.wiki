@@ -43,3 +43,4 @@ The result is a click-and-run script that will update the add-on. All that's lef
 ## Demo
 
 ![](https://i.imgur.com/0NwAmVV.gif)
+_Bit too fast? [Here's a slightly slower video that you can pause](https://streamable.com/i3vp6)._
